@@ -8,6 +8,7 @@ Built as part of a backend engineering assessment.
 - Python 3.13
 - Flask
 - Flask-SQLAlchemy
+- Flasgger (Swagger UI)
 - MySQL
 - mysql-connector-python
 
@@ -15,25 +16,55 @@ Built as part of a backend engineering assessment.
 
 ### 1. Install dependencies
 
-pip install flask flask-sqlalchemy mysql-connector-python
+pip install flask flask-sqlalchemy flasgger mysql-connector-python
 
-### 2. Set up MySQL
+### 2. Set up MySQL (optional for first run)
 
 Open MySQL and run:
 
 CREATE DATABASE finance_db;
 
-### 3. Update database connection in app.py
+### 3. Configure database connection
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+mysqlconnector://root:yourpassword@127.0.0.1/finance_db"
+Use environment variables (see `.env.example`):
 
-Replace yourpassword with your MySQL root password.
+Option 1 (recommended):
+
+DATABASE_URL=mysql+mysqlconnector://root:yourpassword@127.0.0.1/finance_db
+
+Option 2:
+
+DB_USER=root
+DB_PASSWORD=yourpassword
+DB_HOST=127.0.0.1
+DB_NAME=finance_db
+
+If no database environment variables are set, the app automatically falls back to SQLite:
+
+sqlite:///finance.db
 
 ### 4. Run the server
 
-python app.py
+python index.py
 
 Server runs at http://127.0.0.1:5000
+
+Swagger UI is available at:
+
+http://127.0.0.1:5000/apidocs
+
+## Project Architecture
+
+The codebase is split into layers inside `src`:
+
+- `src/db.py` - SQLAlchemy initialization
+- `src/models` - database models (`User`, `Record`)
+- `src/crud` - database access logic
+- `src/controllers` - business logic and validations
+- `src/routes` - Flask route registration and HTTP handlers
+- `src/swagger_specs.py` - OpenAPI/Swagger specs used by routes
+- `index.py` - main application entrypoint
+- `app.py` - compatibility entrypoint that also loads the new app factory
 
 ## Roles and Access Control
 
