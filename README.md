@@ -1,6 +1,6 @@
 # Finance Backend API
 
-A backend REST API for a finance dashboard system built with Flask and MySQL.
+I've built a backend REST API for a finance dashboard system built with Flask and MySQL.
 Built as part of a backend engineering assessment.
 
 ## Tech Stack
@@ -26,7 +26,7 @@ CREATE DATABASE finance_db;
 
 ### 3. Configure database connection
 
-Use environment variables (see `.env.example`):
+Use environment variables:
 
 Option 1 (recommended):
 
@@ -34,8 +34,14 @@ DATABASE_URL=mysql+mysqlconnector://root:yourpassword@127.0.0.1/finance_db
 
 Option 2:
 
-DB_USER=root
+DB_USER=username
 DB_PASSWORD=yourpassword
+DB_HOST=127.0.0.1
+DB_NAME=database_name
+
+The env that I have used are below:
+DB_USER=root
+DB_PASSWORD=admin123
 DB_HOST=127.0.0.1
 DB_NAME=finance_db
 
@@ -45,7 +51,7 @@ sqlite:///finance.db
 
 ### 4. Run the server
 
-python index.py
+python app.py
 
 Server runs at http://127.0.0.1:5000
 

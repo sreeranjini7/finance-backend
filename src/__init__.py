@@ -9,7 +9,7 @@ from src.routes import register_routes
 
 # Load environment variables from .env file
 load_dotenv()
-
+                                                
 
 def _build_database_uri():
     database_url = os.getenv("DATABASE_URL")
