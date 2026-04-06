@@ -28,7 +28,7 @@ def add_record_route():
 @record_bp.route("/records", methods=["GET"])
 @swag_from(RECORD_LIST_SPEC)
 def get_records_route():
-    payload, status = get_records_controller(request.get_json(silent=True), request.args)
+    payload, status = get_records_controller(request.args)
     return jsonify(payload), status
 
 

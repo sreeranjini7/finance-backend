@@ -24,11 +24,6 @@ def _parse_date(date_value):
     return date_value
 
 
-def _extract_user_id(data, args):
-    payload = data or {}
-    return payload.get("user_id") or args.get("user_id", type=int)
-
-
 def create_record_controller(data):
     if not data:
         return {"error": "Request body is required"}, 400
@@ -60,8 +55,8 @@ def create_record_controller(data):
     return {"id": record.id, "amount": record.amount, "type": record.type}, 201
 
 
-def get_records_controller(data, args):
-    requesting_user_id = _extract_user_id(data, args)
+def get_records_controller(args):
+    requesting_user_id = args.get("user_id", type=int)
     if not check_role(requesting_user_id, ["admin", "analyst"]):
         return {"error": "Access denied"}, 403
 

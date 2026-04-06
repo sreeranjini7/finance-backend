@@ -85,17 +85,6 @@ RECORD_LIST_SPEC = {
         {"name": "page", "in": "query", "required": False, "schema": {"type": "integer", "default": 1}},
         {"name": "per_page", "in": "query", "required": False, "schema": {"type": "integer", "default": 10}},
     ],
-    "requestBody": {
-        "required": False,
-        "content": {
-            "application/json": {
-                "schema": {
-                    "type": "object",
-                    "properties": {"user_id": {"type": "integer"}},
-                }
-            }
-        },
-    },
     "responses": {"200": {"description": "Paginated records"}},
 }
 
